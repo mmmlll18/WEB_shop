@@ -70,7 +70,58 @@ const cartTotal = document.getElementById("cart-total");
 const checkoutButton = document.getElementById("checkout-button");
 
 // Массив товаров в корзине
-let cart = [];
+
+// Ключ для хранения корзины
+const STORAGE_KEY = "parfumchik_cart";
+
+// Загрузка корзины из localStorage
+function loadCart() {
+    try {
+        const savedCart = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedCart) {
+            return [];
+        }
+
+        const savedItems = JSON.parse(savedCart);
+
+        if (!Array.isArray(savedItems)) {
+            return [];
+        }
+
+        return savedItems
+            .filter(item =>
+                item &&
+                products.some(product => product.id === item.id) &&
+                Number.isSafeInteger(item.quantity) &&
+                item.quantity > 0
+            )
+            .map(item => ({
+                ...products.find(product => product.id === item.id),
+                quantity: item.quantity
+            }));
+
+    } catch (error) {
+        console.error("Ошибка загрузки корзины:", error);
+        return [];
+    }
+}
+
+// Сохранение корзины в localStorage
+function saveCart() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(cart)
+        );
+    } catch (error) {
+        console.error("Ошибка сохранения корзины:", error);
+    }
+}
+
+// Восстановление сохранённой корзины
+let cart = loadCart();
+
 
 // Форматирование стоимости
 function formatPrice(price) {
@@ -172,6 +223,7 @@ function changeQuantity(productId, amount) {
 
 // Отображение корзины и расчёт стоимости
 function renderCart() {
+    saveCart();
     const totalQuantity = cart.reduce(
         (sum, item) => sum + item.quantity,
         0
