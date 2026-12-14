@@ -1,0 +1,35 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700">
+    <defs>
+        <linearGradient id="glass" x1="0" x2="1">
+            <stop offset="0%" stop-color="#D5A0AB"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#D5A0AB"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="600" height="700" fill="#EAD5D8"/>
+    <ellipse cx="300" cy="585" rx="160" ry="25" fill="#000000" opacity="0.09"/>
+
+    <rect x="235" y="115" width="130" height="100" rx="8" fill="#39352F"/>
+    <rect x="260" y="205" width="80" height="35" fill="#B5A38B"/>
+
+    <rect x="160" y="235" width="280" height="340" rx="28"
+          fill="url(#glass)" stroke="#D5A0AB" stroke-width="5"/>
+
+    <rect x="185" y="260" width="10" height="280" rx="5"
+          fill="#ffffff" opacity="0.35"/>
+
+    <rect x="195" y="335" width="210" height="140" rx="2" fill="#FAF7F0"/>
+
+    <text x="300" y="375" text-anchor="middle"
+          font-family="Georgia" font-size="21" fill="#302B25">PARFUMCHIK</text>
+
+    <text x="300" y="415" text-anchor="middle"
+          font-family="Georgia" font-size="22" fill="#302B25">Rose Silk</text>
+
+    <text x="300" y="445" text-anchor="middle"
+          font-family="Arial" font-size="12" fill="#746657">EAU DE PARFUM</text>
+
+    <text x="300" y="463" text-anchor="middle"
+          font-family="Arial" font-size="11" fill="#746657">50 ml</text>
+</svg>
