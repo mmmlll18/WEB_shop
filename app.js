@@ -103,3 +103,139 @@ function renderProducts() {
 }
 
 renderProducts();
+
+// Работа с корзиной
+
+let cart = [];
+
+const cartButton = document.getElementById("cart-button");
+const cartPanel = document.getElementById("cart-panel");
+const closeCart = document.getElementById("close-cart");
+const cartItems = document.getElementById("cart-items");
+const cartCount = document.getElementById("cart-count");
+
+// Открытие корзины
+cartButton.addEventListener("click", () => {
+    cartPanel.hidden = false;
+});
+
+// Закрытие корзины
+closeCart.addEventListener("click", () => {
+    cartPanel.hidden = true;
+});
+
+// Добавление товара
+function addToCart(productId) {
+    const product = products.find(
+        item => item.id === productId
+    );
+
+    if (!product) {
+        return;
+    }
+
+    const existingItem = cart.find(
+        item => item.id === productId
+    );
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+}
+
+// Удаление товара
+function removeFromCart(productId) {
+    cart = cart.filter(
+        item => item.id !== productId
+    );
+
+    renderCart();
+}
+
+// Отображение содержимого корзины
+function renderCart() {
+    const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    cartCount.textContent = totalQuantity;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <p class="empty-cart">
+                Ваша корзина пока пуста.
+            </p>
+        `;
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+        <article class="cart-item">
+            <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="cart-item-image"
+            >
+
+            <div class="cart-item-info">
+                <h3>${item.name}</h3>
+                <p>${formatPrice(item.price)}</p>
+                <p>Количество: ${item.quantity}</p>
+            </div>
+
+            <button
+                type="button"
+                class="remove-item"
+                data-id="${item.id}"
+                aria-label="Удалить ${item.name}"
+            >
+                &times;
+            </button>
+        </article>
+    `).join("");
+}
+
+// Обработка нажатий в каталоге
+productGrid.addEventListener("click", event => {
+    const button = event.target.closest(".add-to-cart");
+
+    if (button) {
+        const productId = Number(button.dataset.id);
+
+        addToCart(productId);
+
+        button.textContent = "Добавлено ✓";
+
+        setTimeout(() => {
+            button.textContent = "Добавить в корзину";
+        }, 800);
+    }
+});
+
+// Обработка удаления товаров
+cartItems.addEventListener("click", event => {
+    const button = event.target.closest(".remove-item");
+
+    if (button) {
+        const productId = Number(button.dataset.id);
+        removeFromCart(productId);
+    }
+});
+
+// Закрытие корзины клавишей Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        cartPanel.hidden = true;
+    }
+});
+
+// Первоначальное отображение корзины
+renderCart();
