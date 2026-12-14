@@ -572,3 +572,48 @@ button {
         font-size: 17px;
     }
 }
+
+
+/* Управление количеством товаров */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.quantity-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 18px;
+    transition: background 0.2s;
+}
+
+.quantity-button:hover {
+    background: var(--border);
+}
+
+.quantity-value {
+    min-width: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.cart-item-info .cart-item-total {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#checkout-button:disabled {
+    background: #d6cec5;
+    color: #746b62;
+    cursor: not-allowed;
+}
