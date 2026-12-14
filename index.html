@@ -9,19 +9,97 @@
     <script src="app.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>PARFUMCHIK</h1>
-        <p>Искусство ароматов</p>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">PARFUMCHIK</a>
+
+            <nav class="navigation">
+                <a href="#catalog">Каталог</a>
+                <a href="#about">О нас</a>
+            </nav>
+
+            <button type="button" class="cart-button" id="cart-button">
+                Корзина (<span id="cart-count">0</span>)
+            </button>
+        </div>
     </header>
 
     <main>
-        <section id="catalog">
-            <h2>Каталог ароматов</h2>
+
+        <!-- Главный рекламный блок -->
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="hero-label">Коллекция ароматов</p>
+                <h1>Найди свой идеальный аромат</h1>
+                <p>
+                    Парфюмерия, которая подчёркивает
+                    твою индивидуальность.
+                </p>
+                <a href="#catalog" class="primary-button">
+                    Смотреть каталог
+                </a>
+            </div>
         </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog container" id="catalog">
+            <h2>Каталог ароматов</h2>
+            <p>Открой для себя коллекцию наших ароматов.</p>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Здесь будут карточки товаров -->
+            </div>
+        </section>
+
+        <!-- Информация о магазине -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2>О нашем магазине</h2>
+                <p>
+                    PARFUMCHIK — интернет-магазин парфюмерии
+                    для тех, кто ценит индивидуальность,
+                    стиль и искусство ароматов.
+                </p>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>© 2026 PARFUMCHIK</p>
+    <!-- Корзина -->
+    <aside class="cart-panel" id="cart-panel" hidden>
+        <div class="cart-header">
+            <h2>Ваша корзина</h2>
+            <button type="button" id="close-cart"
+                    aria-label="Закрыть корзину">
+                &times;
+            </button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <p>Ваша корзина пока пуста.</p>
+        </div>
+
+        <div class="cart-footer">
+            <p>
+                Итого: <strong id="cart-total">0 ₽</strong>
+            </p>
+
+            <button type="button" id="checkout-button">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <p class="logo">PARFUMCHIK</p>
+            <p>Искусство ароматов</p>
+            <p>© 2026 PARFUMCHIK. Все права защищены.</p>
+        </div>
     </footer>
+
 </body>
 </html>
