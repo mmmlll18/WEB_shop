@@ -360,3 +360,133 @@ document.addEventListener("keydown", event => {
 // Первоначальное отображение страницы
 renderProducts();
 renderCart();
+
+
+// Оформление заказа
+
+const orderModal = document.getElementById("order-modal");
+const orderForm = document.getElementById("order-form");
+const closeOrder = document.getElementById("close-order");
+const orderTotal = document.getElementById("order-total");
+
+const successModal = document.getElementById("success-modal");
+const continueShopping = document.getElementById("continue-shopping");
+
+// Открытие формы оформления заказа
+checkoutButton.addEventListener("click", () => {
+    if (cart.length === 0) {
+        return;
+    }
+
+    const totalPrice = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    orderTotal.textContent = formatPrice(totalPrice);
+
+    cartPanel.hidden = true;
+    orderModal.hidden = false;
+
+    document.getElementById("first-name").focus();
+});
+
+// Закрытие формы
+function closeOrderModal() {
+    orderModal.hidden = true;
+    cartPanel.hidden = false;
+    checkoutButton.focus();
+}
+
+closeOrder.addEventListener("click", closeOrderModal);
+
+// Проверка и создание заказа
+orderForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        orderModal.hidden = true;
+        return;
+    }
+
+    const fields = orderForm.querySelectorAll(
+        "input, textarea"
+    );
+
+    for (const field of fields) {
+        field.value = field.value.trim();
+
+        if (!field.value) {
+            field.reportValidity();
+            return;
+        }
+    }
+
+    const phone = document.getElementById("phone");
+    const phoneDigits = phone.value.replace(/\D/g, "");
+
+    if (
+        phoneDigits.length < 10 ||
+        phoneDigits.length > 15 ||
+        !/^\+?[\d\s()-]+$/.test(phone.value)
+    ) {
+        phone.setCustomValidity(
+            "Введите корректный номер телефона"
+        );
+
+        phone.reportValidity();
+        return;
+    }
+
+    // Очистка корзины после оформления
+    cart = [];
+    renderCart();
+
+    // Очистка полей формы
+    orderForm.reset();
+
+    // Отображение сообщения об успехе
+    orderModal.hidden = true;
+    successModal.hidden = false;
+
+    continueShopping.focus();
+});
+
+// Сброс ошибки при изменении номера телефона
+document.getElementById("phone")
+    .addEventListener("input", event => {
+        event.target.setCustomValidity("");
+    });
+
+// Возвращение к покупкам
+function finishOrder() {
+    successModal.hidden = true;
+    cartButton.focus();
+}
+
+continueShopping.addEventListener("click", finishOrder);
+
+// Закрытие при нажатии на затемнённую область
+orderModal.addEventListener("click", event => {
+    if (event.target === orderModal) {
+        closeOrderModal();
+    }
+});
+
+successModal.addEventListener("click", event => {
+    if (event.target === successModal) {
+        finishOrder();
+    }
+});
+
+// Закрытие модальных окон клавишей Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        if (!orderModal.hidden) {
+            closeOrderModal();
+        } else if (!successModal.hidden) {
+            finishOrder();
+        }
+    }
+});
+
