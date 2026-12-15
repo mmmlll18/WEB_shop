@@ -116,7 +116,7 @@ PARFUMCHIK - интернет-магазин парфюмерии,
 
 
 
-https://mmmlll18.github.io/WEB\_shop/
+https://mmmlll18.github.io/WEB_shop/
 
 
 
